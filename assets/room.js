@@ -30,7 +30,7 @@ function rbox(w, h, d, r = 0.012) {
 export function createRoom({ canvas, art }) {
   /* ---------------- renderer ---------------- */
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -58,7 +58,7 @@ export function createRoom({ canvas, art }) {
     metal: new THREE.MeshStandardMaterial({ color: 0xa6adb6, roughness: 0.32, metalness: 1, envMapIntensity: 1.0 }),
     rubber: new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.9, metalness: 0.05 }),
     glass: new THREE.MeshStandardMaterial({ color: 0xd7e6ff, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.11, envMapIntensity: 2.0, side: THREE.DoubleSide }),
-    glowWhite: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe8f7ff, emissiveIntensity: 1.6, roughness: 1 }),
+    glowWhite: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xe8f7ff, emissiveIntensity: 0.9, roughness: 1 }),
     glowAccent: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x6fe4ef, emissiveIntensity: 3.4, roughness: 1 }),
     accentPaint: new THREE.MeshStandardMaterial({ color: 0x6fe4ef, emissive: 0x6fe4ef, emissiveIntensity: 0.5, roughness: 0.4 }),
     floor: new THREE.MeshStandardMaterial({ color: 0x15181d, roughness: 0.5, metalness: 0.2, envMapIntensity: 0.25 }),
@@ -435,7 +435,7 @@ export function createRoom({ canvas, art }) {
   /* ---------------- post ---------------- */
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.38, 0.55, 1.42);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.22, 0.5, 1.6);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
