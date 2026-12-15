@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAPSEL — غرفة جوّه غرفتك</title>
+<meta name="description" content="كبسولة عمل متكاملة: بانوهات وسقف ومكتب مقصوصين على مقاس غرفتك، بتركّب وتشتغل في يوم واحد.">
+<meta name="theme-color" content="#07080a">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0d10'/%3E%3Crect x='7' y='12' width='18' height='8' rx='4' fill='%236fe4ef'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-mark"><span class="mark-pill"></span>KAPSEL</div>
+  <div class="loader-track"><i id="loaderBar"></i></div>
+  <div class="loader-pct" id="loaderPct">00</div>
+</div>
+
+<div class="stage" id="stage">
+  <canvas id="scene"></canvas>
+  <div class="stage-glow" id="stageGlow"></div>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><span class="brand-pill"></span><span class="brand-word">KAPSEL</span></a>
+  <nav class="nav-links">
+    <a href="#build" data-i18n="nav.build">البناء</a>
+    <a href="#configure" data-i18n="nav.configure">كوّنها</a>
+    <a href="#styles" data-i18n="nav.styles">الستايلات</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="lang" id="langLink" href="en.html">EN</a>
+    <a class="pill pill-dark" href="#book"><span data-i18n="nav.book">احجز</span><i class="pill-dot"></i></a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="live-dot"></span><span data-i18n="hero.eyebrow">كبسولة عمل متكاملة</span></p>
+      <h1 class="hero-title" data-i18n-html="hero.title">غرفة جوّه<br>غرفتك.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">بانوهات وسقف ومكتب، مقصوصين على مقاس غرفتك. بتركّب وتشتغل في يوم واحد.</p>
+      <div class="hero-actions">
+        <a class="pill pill-dark pill-lg" href="#configure"><span data-i18n="hero.cta">كوّنها دلوقتي</span><i class="pill-dot"></i></a>
+        <a class="pill pill-ghost pill-lg" href="#styles"><span data-i18n="hero.cta2">شوف الستايلات</span></a>
+      </div>
+    </div>
+    <div class="scroll-cue"><span data-i18n="hero.scroll">انزل</span><i></i></div>
+  </section>
+
+  <!-- THE BUILD -->
+  <div class="build" id="build">
+    <div class="chapter" data-ch="0">
+      <div class="ch-caption">
+        <span class="ch-num">01</span>
+        <h2 data-i18n-html="ch.0.title">يبدأ بالحيطان.</h2>
+        <p data-i18n="ch.0.desc">بانوهات وسقف ومكتب، مقصوصين على مقاس غرفتك بالملّي.</p>
+      </div>
+    </div>
+    <div class="chapter" data-ch="1"><div class="ch-caption ch-right"><span class="ch-num">02</span><h2 data-i18n-html="ch.1.title">تلات شاشات.<br>أفق واحد.</h2><p data-i18n="ch.1.desc"></p></div></div>
+    <div class="chapter" data-ch="2"><div class="ch-caption"><span class="ch-num">03</span><h2 data-i18n-html="ch.2.title">صوت يفضل<br>جوّه الأوضة.</h2><p data-i18n="ch.2.desc"></p></div></div>
+    <div class="chapter" data-ch="3"><div class="ch-caption ch-right"><span class="ch-num">04</span><h2 data-i18n-html="ch.3.title">كل حاجة في<br>متناول إيدك.</h2><p data-i18n="ch.3.desc"></p></div></div>
+    <div class="chapter" data-ch="4"><div class="ch-caption"><span class="ch-num">05</span><h2 data-i18n-html="ch.4.title">أي لون،<br>أي خامة.</h2><p data-i18n="ch.4.desc">شرايط إضاءة مخفية بتتظبط من الموبايل.</p></div></div>
+  </div>
+
+  <!-- CONFIGURE -->
+  <section class="pin-section" id="configure">
+    <div class="pin">
+      <div class="panel panel-config" id="panelConfig">
+        <div class="panel-head">
+          <div class="tabs">
+            <button class="tab is-on" data-tab="places" data-i18n="cfg.places">المكان</button>
+            <button class="tab" data-tab="styles" data-i18n="cfg.stylesTab">الستايلات</button>
+          </div>
+          <h2 data-i18n="cfg.title">اختار البناء بتاعك.</h2>
+          <p data-i18n="cfg.sub">اختار خطوة. كل خطوة بتيجي باللي قبلها.</p>
+        </div>
+        <div class="opts" id="opts"></div>
+        <div class="panel-total">
+          <span class="total-label" data-i18n="cfg.total">الإجمالي، مركّب</span>
+          <strong class="total-value" id="total">$12,290</strong>
+          <a class="pill pill-dark" href="#book"><span data-i18n="cfg.book">احجز البناء ده</span><i class="pill-dot"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLES -->
+  <section class="pin-section" id="styles">
+    <div class="pin">
+      <div class="panel panel-styles" id="panelStyles">
+        <div class="panel-head">
+          <div class="tabs">
+            <button class="tab" data-tab="places" data-i18n="st.places">المكان</button>
+            <button class="tab is-on" data-tab="styles" data-i18n="st.stylesTab">الستايلات</button>
+          </div>
+          <h2 id="styleHeadline"><span data-i18n="st.same">نفس الأوضة.</span> <em>Capsule.</em></h2>
+        </div>
+        <div class="style-list" id="styleList"></div>
+        <div class="panel-side">
+          <span class="side-label" data-i18n="st.right">أي لون، أي خامة</span>
+          <a class="pill pill-light" href="#book"><span data-i18n="st.book">احجز الستايل ده</span><i class="pill-dot"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-row" id="statsRow"></div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <h2 class="sec-title" data-i18n="why.title">مش ديكور. غرفة بتتبني وتتفك.</h2>
+    <div class="why-grid" id="whyGrid"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="sec-title" data-i18n="faq.title">أسئلة بتتكرر</h2>
+    <div class="faq-list" id="faqList"></div>
+  </section>
+
+  <!-- BOOK -->
+  <section class="book" id="book">
+    <div class="book-card">
+      <div class="book-left">
+        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="book.eyebrow">احجز البناء</span></p>
+        <h2 data-i18n-html="book.title">تلات خطوات.<br>يوم واحد في المكان.</h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <form class="book-form" id="bookForm" novalidate>
+        <div class="field"><label for="fName" data-i18n="book.name">الاسم</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="fEmail" data-i18n="book.email">الإيميل</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="fRoom" data-i18n="book.room">مقاس الغرفة</label><select id="fRoom"></select></div>
+        <div class="field"><label for="fStyle" data-i18n="book.style">الستايل</label><select id="fStyle"></select></div>
+        <div class="book-summary">
+          <div><span data-i18n="book.your">البناء بتاعك</span><b id="summaryBuild">Full room, light included</b></div>
+          <strong id="summaryTotal">$12,290</strong>
+        </div>
+        <button class="pill pill-light pill-submit" type="submit"><span data-i18n="book.submit">ابعت الطلب</span><i class="pill-dot"></i></button>
+        <p class="demo-note" data-i18n="book.demo">موقع تجريبي — الطلب مش بيتبعت لحد.</p>
+      </form>
+      <div class="book-ok" id="bookOk" hidden>
+        <div class="ok-mark">✓</div>
+        <h3 data-i18n="book.okTitle">وصلنا طلبك.</h3>
+        <p data-i18n="book.okBody">هنرجعلك خلال يوم عمل بميعاد القياس.</p>
+        <p class="demo-note" data-i18n="book.demo">موقع تجريبي — الطلب مش بيتبعت لحد.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <span class="brand-pill"></span><span class="foot-word">KAPSEL</span>
+      <p data-i18n="footer.tagline">غرفة جوّه غرفتك.</p>
+    </div>
+    <div class="foot-cols" id="footCols"></div>
+  </div>
+  <div class="foot-mark" aria-hidden="true">KAPSEL</div>
+  <div class="foot-bottom">
+    <span>© 2026 KAPSEL — <span data-i18n="footer.rights">كل الحقوق محفوظة</span></span>
+    <span class="foot-demo" data-i18n="footer.demo">موقع تجريبي — العلامة والبيانات للعرض.</span>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>
