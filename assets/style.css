@@ -320,3 +320,31 @@ html[dir="rtl"] .field select{background-position:18px 52%,13px 52%}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ---------- photoreal room layer ---------- */
+.photo-stage{position:fixed;inset:0;z-index:0;pointer-events:none;background:#05070a;
+  transition:opacity .85s ease}
+.photo-stage.is-off{opacity:0}
+.photo{position:absolute;inset:0;background-size:cover;background-position:50% 50%;
+  opacity:0;transform:scale(1.05);will-change:opacity,transform;
+  transition:opacity 1s ease}
+.photo.is-on{opacity:1}
+.photo-scrim{position:absolute;inset:0;
+  background:
+    linear-gradient(to left,rgba(4,6,9,.80) 0%,rgba(4,6,9,.45) 34%,rgba(4,6,9,.06) 68%,rgba(4,6,9,0) 100%),
+    linear-gradient(180deg,rgba(4,6,9,.42) 0%,rgba(4,6,9,0) 26%,rgba(4,6,9,0) 62%,rgba(4,6,9,.72) 100%)}
+[dir="ltr"] .photo-scrim{background:
+    linear-gradient(to right,rgba(4,6,9,.80) 0%,rgba(4,6,9,.45) 34%,rgba(4,6,9,.06) 68%,rgba(4,6,9,0) 100%),
+    linear-gradient(180deg,rgba(4,6,9,.42) 0%,rgba(4,6,9,0) 26%,rgba(4,6,9,0) 62%,rgba(4,6,9,.72) 100%)}
+@media (max-width:760px){
+  .photo-scrim{background:
+    linear-gradient(180deg,rgba(4,6,9,.30) 0%,rgba(4,6,9,.05) 30%,rgba(4,6,9,.62) 74%,rgba(4,6,9,.92) 100%)}
+  [dir="ltr"] .photo-scrim{background:linear-gradient(180deg,rgba(4,6,9,.30) 0%,rgba(4,6,9,.05) 30%,rgba(4,6,9,.62) 74%,rgba(4,6,9,.92) 100%)}
+}
+
+/* live 3D tag in the configurator */
+.live-tag{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+  font:600 10px/1 var(--sans,system-ui);letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.62);padding:8px 14px;border-radius:999px;
+  background:rgba(8,10,13,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+body.cfg-live #scene{filter:saturate(.9) contrast(1.08) brightness(.96)}
