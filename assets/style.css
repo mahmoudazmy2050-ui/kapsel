@@ -245,10 +245,10 @@ html[dir="rtl"] .book-left h2{line-height:1.24;letter-spacing:0}
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
   color:#fff;font-size:13.5px;font-family:inherit;transition:border-color .25s,background .25s
 }
-.field select{background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,rgba(255,255,255,.5) 50%),linear-gradient(135deg,rgba(255,255,255,.5) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 html[dir="rtl"] .field select{background-position:18px 52%,13px 52%}
 .field input:focus,.field select:focus{outline:none;border-color:color-mix(in srgb,var(--accent) 70%,transparent);background:rgba(255,255,255,.08)}
-.field input:invalid:not(:placeholder-shown){border-color:#ff6b6b}
+.field input:user-invalid,.field input.touched:invalid{border-color:#ff6b6b}
 .book-summary{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
 .book-summary span{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block}
 .book-summary b{font-size:13px;font-weight:500;margin-top:3px;display:block}
@@ -321,6 +321,8 @@ html[dir="rtl"] .field select{background-position:18px 52%,13px 52%}
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+section[id],div[id]{scroll-margin-top:92px}
+
 /* ---------- photoreal room layer ---------- */
 .photo-stage{position:fixed;inset:0;z-index:0;pointer-events:none;background:#05070a;
   transition:opacity .85s ease}
@@ -347,4 +349,9 @@ html[dir="rtl"] .field select{background-position:18px 52%,13px 52%}
   font:600 10px/1 var(--sans,system-ui);letter-spacing:.22em;text-transform:uppercase;
   color:rgba(255,255,255,.62);padding:8px 14px;border-radius:999px;
   background:rgba(8,10,13,.42);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
-body.cfg-live #scene{filter:saturate(.9) contrast(1.08) brightness(.96)}
+
+/* ---------- configurator reads as a framed live preview ---------- */
+body.cfg-live #scene{filter:saturate(.88) contrast(1.12) brightness(.82)}
+body.cfg-live .vignette{background:radial-gradient(118% 88% at 50% 42%,transparent 26%,rgba(3,5,8,.78) 100%)}
+body.cfg-live .stage-glow{opacity:.22}
+@media (max-width:760px){ .live-tag{bottom:14px} }
