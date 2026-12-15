@@ -136,7 +136,7 @@ export const COPY = {
     dir: 'ltr',
     title: 'KAPSEL — a room inside your room',
     desc: 'A modular capsule workspace: panels, ceiling and desk cut to your room, installed and switched on in one day.',
-    nav: { build: 'The build', configure: 'Configure', styles: 'Styles', book: 'Book', lang: 'ع' },
+    nav: { build: 'The build', configure: 'Configure', styles: 'Styles', book: 'Book', lang: 'AR' },
     hero: {
       eyebrow: 'Modular capsule workspace',
       title: 'A room inside<br>your room.',
